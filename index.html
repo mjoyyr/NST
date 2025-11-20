@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Tower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #008080, #005a5a, #003d3d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            height: 700px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            z-index: 2;
+        }
+        
+        .logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00b3b3, #006666);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.7),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 25px;
+            animation: pulse 4s infinite alternate;
+        }
+        
+        .logo-inner {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .binary-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(0, 255, 255, 0.1) 50%, transparent 51%),
+                linear-gradient(transparent 49%, rgba(0, 255, 255, 0.1) 50%, transparent 51%);
+            background-size: 20px 20px;
+            animation: rotate 30s infinite linear;
+        }
+        
+        .number-core {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.9);
+            z-index: 2;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .title {
+            font-size: 26px;
+            font-weight: 900;
+            color: white;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .play-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            z-index: 2;
+        }
+        
+        .play-button {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(to bottom, #ff3366, #cc0044);
+            border-radius: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 
+                0 10px 0 #990033,
+                0 15px 20px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(255, 51, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 30px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .play-button:hover::before {
+            left: 100%;
+        }
+        
+        .play-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 0 #990033,
+                0 20px 25px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(255, 51, 102, 0.7);
+        }
+        
+        .play-button:active {
+            transform: translateY(5px);
+            box-shadow: 
+                0 5px 0 #990033,
+                0 10px 15px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(255, 51, 102, 0.5);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 320px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 80px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 20px;
+            color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        .feature-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 255, 0.7),
+                    inset 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            100% {
+                box-shadow: 
+                    0 0 40px rgba(0, 255, 255, 0.9),
+                    inset 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Background elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .bg-1 {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+        
+        .bg-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            right: 10%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        .bg-3 {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 15%;
+            animation: float 25s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(40px, 30px) rotate(360deg);
+            }
+        }
+        
+        /* Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(30px);
+                opacity: 0;
+            }
+        }
+        
+        /* Digital lines effect */
+        .digital-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.1;
+            background: 
+                linear-gradient(90deg, transparent 49%, #00ffff 50%, transparent 51%),
+                linear-gradient(transparent 49%, #00ffff 50%, transparent 51%);
+            background-size: 50px 50px;
+            animation: lines-move 30s infinite linear;
+        }
+        
+        @keyframes lines-move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 100px 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="digital-lines"></div>
+        <div class="bg-elements">
+            <div class="bg-element bg-1"></div>
+            <div class="bg-element bg-2"></div>
+            <div class="bg-element bg-3"></div>
+        </div>
+        <div class="particles" id="particles"></div>
+        
+        <div class="header">
+            <div class="logo">
+                <div class="logo-inner">
+                    <div class="binary-grid"></div>
+                    <div class="number-core">1010</div>
+                </div>
+            </div>
+            <h1 class="title">NUMBER SYSTEM TOWER</h1>
+            <p class="subtitle">Master the foundations of mathematics through an exciting tower climbing adventure</p>
+        </div>
+        
+        <div class="play-section">
+            <div class="play-button" id="playButton">
+                <i class="fas fa-play" style="margin-right: 10px;"></i> PLAY
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="feature-text">Math Puzzles</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="feature-text">Achievements</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-text">Progress Tracking</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Number System Tower &copy; 2025
+        </div>
+    </div>
+
+    <script>
+        // Add button functionality
+        document.getElementById('playButton').addEventListener('click', function() {
+            // Add button press animation
+            this.style.transform = 'translateY(5px)';
+            this.style.boxShadow = 
+                '0 5px 0 #990033, 0 10px 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 51, 102, 0.5)';
+            
+            // Navigate to content.html after animation
+            setTimeout(() => {
+                window.location.href = 'content.html';
+            }, 300);
+        });
+        
+        // Create particle effect
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Random properties
+            const size = Math.random() * 5 + 1;
+            const left = Math.random() * 100;
+            const animationDuration = Math.random() * 25 + 15;
+            const animationDelay = Math.random() * 15;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDuration = `${animationDuration}s`;
+            particle.style.animationDelay = `${animationDelay}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Add subtle hover effect to features
+        const features = document.querySelectorAll('.feature');
+        features.forEach(feature => {
+            feature.addEventListener('mouseover', function() {
+                this.querySelector('.feature-icon').style.transform = 'scale(1.1)';
+                this.querySelector('.feature-icon').style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.5)';
+            });
+            
+            feature.addEventListener('mouseout', function() {
+                this.querySelector('.feature-icon').style.transform = 'scale(1)';
+                this.querySelector('.feature-icon').style.boxShadow = '0 0 10px rgba(0, 255, 255, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>

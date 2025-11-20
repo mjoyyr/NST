@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - Number System Tower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #008080, #005a5a, #003d3d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+            color: white;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 380px;
+            height: 640px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .back-button {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .level-indicator {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00ffff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #00ffff;
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+        
+        .tower-container {
+            width: 100%;
+            height: 150px;
+            position: relative;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .tower {
+            width: 100px;
+            height: 140px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid #5D4037;
+        }
+        
+        .floor {
+            width: 100%;
+            height: 14px;
+            background: linear-gradient(to bottom, #DEB887, #CD853F);
+            border-bottom: 1px solid #8B4513;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            font-weight: bold;
+            font-size: 9px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .floor.active {
+            background: linear-gradient(to bottom, #FFD700, #FFA500);
+            box-shadow: 0 0 8px gold;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom 1s ease;
+            z-index: 10;
+            font-size: 20px;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+        }
+        
+        .princess {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            z-index: 11;
+            display: none;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+        }
+        
+        .falling {
+            animation: fall 1.5s ease-in;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) translateY(200px) rotate(360deg); opacity: 0; }
+        }
+        
+        .difficulty {
+            font-size: 11px;
+            color: #00ffff;
+            text-align: center;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+        }
+        
+        .question-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .question-text {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 600;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option.correct {
+            background: rgba(0, 255, 0, 0.3);
+            border-color: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        
+        .option.wrong {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .feedback {
+            min-height: 35px;
+            text-align: center;
+            font-style: italic;
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .funny-comment {
+            color: #ff9999;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .correct-message {
+            color: #66ff66;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .next-button {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(to bottom, #5a67d8, #4c51bf);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+        
+        .next-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .restart-button {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a52);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+        
+        .restart-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .progress-container {
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .progress-label {
+            font-size: 10px;
+            margin-bottom: 3px;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #00ffff, #0080ff);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .power-ups {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        
+        .power-up {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .power-up:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .power-up.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .celebration {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            z-index: 20;
+            display: none;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 20;
+            display: none;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+            width: 280px;
+            max-width: 280px;
+        }
+        
+        .game-over h2 {
+            color: #ff6b6b;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        
+        .game-over p {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .game-over-restart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a52);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-top: 10px;
+        }
+        
+        .game-over-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .floating-number {
+            position: absolute;
+            font-size: 12px;
+            color: #00ffff;
+            font-weight: bold;
+            animation: floatUp 2s ease-in forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+        
+        /* Background elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .bg-1 {
+            width: 80px;
+            height: 80px;
+            top: 8%;
+            left: 8%;
+            animation: float 20s infinite linear;
+        }
+        
+        .bg-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 15%;
+            right: 8%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(20px, 15px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bg-elements">
+            <div class="bg-element bg-1"></div>
+            <div class="bg-element bg-2"></div>
+        </div>
+        
+        <div class="celebration" id="celebration">🎉</div>
+        <div class="game-over" id="gameOver">
+            <h2>💥 GAME OVER 💥</h2>
+            <p>Wrong answer! You fell from the tower!</p>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button class="game-over-restart" id="gameOverRestart">🔄 Restart Game</button>
+        </div>
+        
+        <div class="header">
+            <div class="back-button" id="backButton">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="level-indicator">FLOOR <span id="currentLevel">1</span>/10</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">SCORE</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="lives">3</div>
+                <div class="stat-label">LIVES</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">STREAK</div>
+            </div>
+        </div>
+        
+        <div class="difficulty" id="difficultyText">Easy Level</div>
+        
+        <div class="tower-container">
+            <div class="tower">
+                <div class="floor">10</div>
+                <div class="floor">9</div>
+                <div class="floor">8</div>
+                <div class="floor">7</div>
+                <div class="floor">6</div>
+                <div class="floor">5</div>
+                <div class="floor">4</div>
+                <div class="floor">3</div>
+                <div class="floor">2</div>
+                <div class="floor">1</div>
+                <div class="character" id="character">🤴🏻</div>
+                <div class="princess" id="princess">👸🏻</div>
+            </div>
+        </div>
+        
+        <div class="power-ups">
+            <div class="power-up" id="hintPowerUp" title="Get a hint">💡</div>
+            <div class="power-up" id="skipPowerUp" title="Skip this question">⏭️</div>
+            <div class="power-up" id="lifePowerUp" title="Extra life">❤️</div>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-text" id="questionText">
+                Convert binary number 1010 to decimal.
+            </div>
+            
+            <div class="options-container" id="optionsContainer">
+                <div class="option" data-value="8">8</div>
+                <div class="option" data-value="10">10</div>
+                <div class="option" data-value="12">12</div>
+                <div class="option" data-value="14">14</div>
+            </div>
+            
+            <div class="feedback" id="feedback">
+                Select an answer to continue...
+            </div>
+            
+            <div class="action-buttons">
+                <button class="next-button" id="nextButton">Next Floor 🏃‍♂️</button>
+                <button class="restart-button" id="restartButton">Restart 🔄</button>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">TOWER PROGRESS</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced game data with more questions
+        const gameData = [
+            // Level 1-4: Easy
+            {
+                question: "Convert binary number 1010 to decimal.",
+                options: ["8", "10", "12", "14"],
+                answer: "10",
+                funnyComments: [
+                    "Luh! Parang hindi nag Grade 2",
+                    "Grabe nasa EASY level ka palang ya",
+                    "Review ka muna!",
+                    "Aray mo!"
+                ]
+            },
+            {
+                question: "What is decimal 15 in binary?",
+                options: ["1110", "1111", "1010", "1100"],
+                answer: "1111",
+                funnyComments: [
+                    "Pero kung confidence ang basehan, panalo ka sana.",
+                    "Ay 'di tama… parang choices mo sa buhay.",
+                    "Wala! Mali ka, parang wifi signal sa bahay, mahina.",
+                    "Mali yan, pero hindi ko masisisi, baka kasama sa math-phobia natin 'yan"
+                ]
+            },
+            {
+                question: "Convert binary 1101 to decimal.",
+                options: ["11", "12", "13", "14"],
+                answer: "13",
+                funnyComments: [
+                    "Pero okay lang… sa binary world, 0 ka muna ngayon",
+                    "Siguro naging 0 yung utak mo for a second.",
+                    "Wala na akong masabi",
+                    "Better luck next life"
+                ]
+            },
+            {
+                question: "What is hexadecimal A in decimal?",
+                options: ["9", "10", "11", "12"],
+                answer: "10",
+                funnyComments: [
+                    "Kung may leaderboard ng sablay, top 1 ka na",
+                    "Di ko alam kung sad ba ako o proud na ang tapang mo sumagot",
+                    "Kung exam 'to, automatic retake ka na, lods",
+                    "At this point, hindi na guess yan… talent mo na talaga"
+                ]
+            },
+            // Level 5-6: Medium
+            {
+                question: "A box has 5 red balls and 3 blue balls. What is the probability of picking a red ball?",
+                options: ["3/6", "5/8", "47", "49"],
+                answer: "5/8",
+                funnyComments: [
+                    "Kahit ako hindi ko rin alam yung sagot e",
+                    "Pero kung confidence ang basehan, panalo ka sana.",
+                    "Ay 'di tama… parang choices mo sa buhay.",
+                    "Wala! Mali ka, parang wifi signal sa bahay, mahina."
+                ]
+            },
+            {
+                question: "The probability it rains today is 0.25. What is the probability it does NOT rain?",
+                options: ["0.20", "0.21", "0.65", "0.67"],
+                answer: "0.20",
+                funnyComments: [
+                    "Kung may leaderboard ng sablay, top 1 ka na",
+                    "Di ko alam kung sad ba ako o proud na ang tapang mo sumagot",
+                    "Kung exam 'to, automatic retake ka na, lods",
+                    "At this point, hindi na guess yan… talent mo na talaga"
+                ]
+            },
+            // Level 7-10: Hard
+            {
+                question: "How many different ways can the letters of the word “BALLOON” be arranged?",
+                options: ["1260", "677", "679", "681"],
+                answer: "1260",
+                funnyComments: [
+                    "Kaya mo yan!",
+                    "GO! GO! GO!",
+                    "Ang hirap no?",
+                    "Sumuko ka na"
+                ]
+            },
+            {
+                question: "How many ways can the letters in “MATH” be arranged?",
+                options: ["24", "31", "21", "25"],
+                answer: "24",
+                funnyComments: [
+                    "Wag na ipilit kung hindi kaya",
+                    "Himlay na",
+                    "Hayss",
+                    "Shibal"
+                ]
+            },
+            {
+                question: "How many ways can 4 identical balls be placed in 3 distinct boxes?",
+                options: ["15", "14", "13", "12"],
+                answer: "15",
+                funnyComments: [
+                    "Ay mali! Pero ok lang… mukhang hindi ka rin sure sa buhay, eh.",
+                    "Oops! Wrong ka. Pero at least consistent ka… consistently guessing.",
+                    "Mali po, pero laban lang!",
+                    "Uy mali! Pero hindi kita masisisi…"
+                ]
+            },
+            {
+                question: "How many 3-digit numbers can be formed from 1,2,3,4,5 if digits cannot repeat?",
+                options: ["55", "60", "24", "25"],
+                answer: "60",
+                funnyComments: [
+                    "Sayang!"
+                ]
+            }
+        ];
+
+        let currentLevel = 0;
+        let selectedAnswer = null;
+        let funnyComments = [];
+        let score = 0;
+        let lives = 3;
+        let streak = 0;
+        let powerUps = {
+            hint: 1,
+            skip: 1,
+            life: 1
+        };
+
+        // DOM elements
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedback = document.getElementById('feedback');
+        const nextButton = document.getElementById('nextButton');
+        const restartButton = document.getElementById('restartButton');
+        const currentLevelElement = document.getElementById('currentLevel');
+        const character = document.getElementById('character');
+        const princess = document.getElementById('princess');
+        const progressBar = document.getElementById('progressBar');
+        const difficultyText = document.getElementById('difficultyText');
+        const backButton = document.getElementById('backButton');
+        const celebration = document.getElementById('celebration');
+        const gameOver = document.getElementById('gameOver');
+        const finalScore = document.getElementById('finalScore');
+        const gameOverRestart = document.getElementById('gameOverRestart');
+        const scoreElement = document.getElementById('score');
+        const livesElement = document.getElementById('lives');
+        const streakElement = document.getElementById('streak');
+        const hintPowerUp = document.getElementById('hintPowerUp');
+        const skipPowerUp = document.getElementById('skipPowerUp');
+        const lifePowerUp = document.getElementById('lifePowerUp');
+
+        // Initialize game
+        function initGame() {
+            currentLevel = 0;
+            score = 0;
+            lives = 3;
+            streak = 0;
+            powerUps = { hint: 1, skip: 1, life: 1 };
+            updateStats();
+            loadLevel(currentLevel);
+            updateProgressBar();
+            updateDifficultyText();
+            positionPrincess();
+            gameOver.style.display = 'none';
+            celebration.style.display = 'none';
+            character.classList.remove('falling');
+        }
+
+        // Load level
+        function loadLevel(level) {
+            const levelData = gameData[level];
+            questionText.textContent = levelData.question;
+            funnyComments = levelData.funnyComments;
+            
+            // Clear options
+            optionsContainer.innerHTML = '';
+            
+            // Add options
+            levelData.options.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.setAttribute('data-value', option);
+                optionElement.addEventListener('click', selectOption);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset UI
+            feedback.textContent = 'Select an answer to continue...';
+            feedback.className = 'feedback';
+            nextButton.style.display = 'none';
+            restartButton.style.display = 'none';
+            selectedAnswer = null;
+            
+            // Update level indicator
+            currentLevelElement.textContent = level + 1;
+            
+            // Move character
+            moveCharacter(level);
+            
+            // Update difficulty text
+            updateDifficultyText();
+            
+            // Show princess on level 10
+            if (level === 9) {
+                princess.style.display = 'block';
+            } else {
+                princess.style.display = 'none';
+            }
+            
+            // Highlight current floor
+            highlightCurrentFloor(level);
+        }
+
+        // Move character up the tower
+        function moveCharacter(level) {
+            const height = (level / 10) * 126;
+            character.style.bottom = `${height}px`;
+        }
+
+        // Highlight current floor
+        function highlightCurrentFloor(level) {
+            const floors = document.querySelectorAll('.floor');
+            floors.forEach((floor, index) => {
+                if (index === level) {
+                    floor.classList.add('active');
+                } else {
+                    floor.classList.remove('active');
+                }
+            });
+        }
+
+        // Position princess at level 10
+        function positionPrincess() {
+            const towerHeight = 140;
+            const floorHeight = 14;
+            const princessPosition = towerHeight - (floorHeight * 0.5);
+            princess.style.bottom = `${princessPosition}px`;
+        }
+
+        // Update stats
+        function updateStats() {
+            scoreElement.textContent = score;
+            livesElement.textContent = lives;
+            streakElement.textContent = streak;
+            
+            // Update power-up states
+            hintPowerUp.className = powerUps.hint > 0 ? 'power-up' : 'power-up disabled';
+            skipPowerUp.className = powerUps.skip > 0 ? 'power-up' : 'power-up disabled';
+            lifePowerUp.className = powerUps.life > 0 ? 'power-up' : 'power-up disabled';
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentLevel + 1) / gameData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Update difficulty text
+        function updateDifficultyText() {
+            if (currentLevel < 4) {
+                difficultyText.textContent = "Easy Level";
+                difficultyText.style.color = "#00ff00";
+            } else if (currentLevel < 6) {
+                difficultyText.textContent = "Medium Level";
+                difficultyText.style.color = "#ffff00";
+            } else {
+                difficultyText.textContent = "Hard Level";
+                difficultyText.style.color = "#ff0000";
+            }
+        }
+
+        // Create floating number effect
+        function createFloatingNumber(value, isBonus = false) {
+            const floatingNumber = document.createElement('div');
+            floatingNumber.className = 'floating-number';
+            floatingNumber.textContent = (isBonus ? '+' : '') + value;
+            floatingNumber.style.color = isBonus ? '#00ff00' : '#ff6b6b';
+            floatingNumber.style.left = Math.random() * 100 + '%';
+            document.querySelector('.tower-container').appendChild(floatingNumber);
+            
+            setTimeout(() => {
+                floatingNumber.remove();
+            }, 2000);
+        }
+
+        // Select option
+        function selectOption(event) {
+            if (selectedAnswer) return;
+            
+            const selectedOption = event.currentTarget;
+            selectedAnswer = selectedOption.getAttribute('data-value');
+            const correctAnswer = gameData[currentLevel].answer;
+            
+            // Disable all options
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(option => {
+                option.classList.add('disabled');
+            });
+            
+            // Check answer
+            if (selectedAnswer === correctAnswer) {
+                selectedOption.classList.add('correct');
+                streak++;
+                score += (currentLevel + 1) * 10;
+                
+                // Bonus for streaks
+                if (streak >= 3) {
+                    const bonus = streak * 5;
+                    score += bonus;
+                    createFloatingNumber(bonus, true);
+                    feedback.innerHTML = `<span class="correct-message">Correct</span>`;
+                } else {
+                    feedback.innerHTML = `<span class="correct-message">Correct</span>`;
+                }
+                
+                // Show next button after delay
+                setTimeout(() => {
+                    nextButton.style.display = 'block';
+                    restartButton.style.display = 'none';
+                }, 800);
+            } else {
+                selectedOption.classList.add('wrong');
+                streak = 0;
+                lives--;
+                
+                // Highlight correct answer
+                allOptions.forEach(option => {
+                    if (option.getAttribute('data-value') === correctAnswer) {
+                        option.classList.add('correct');
+                    }
+                });
+                
+                // Show funny comment only (no "Wrong!" text)
+                const randomComment = funnyComments[Math.floor(Math.random() * funnyComments.length)];
+                feedback.innerHTML = `<span class="funny-comment">${randomComment}</span>`;
+                
+                // Check if game over
+                if (lives <= 0) {
+                    setTimeout(() => {
+                        character.classList.add('falling');
+                        setTimeout(() => {
+                            gameOver.style.display = 'block';
+                            finalScore.textContent = score;
+                        }, 800);
+                    }, 800);
+                } else {
+                    // Show restart button (back to level 1)
+                    setTimeout(() => {
+                        restartButton.style.display = 'block';
+                        nextButton.style.display = 'none';
+                    }, 800);
+                }
+            }
+            
+            updateStats();
+        }
+
+        // Next level
+        function nextLevel() {
+            currentLevel++;
+            
+            if (currentLevel < gameData.length) {
+                loadLevel(currentLevel);
+                updateProgressBar();
+            } else {
+                // Game completed
+                questionText.textContent = "🎊 CONGRATULATIONS! 🎊";
+                optionsContainer.innerHTML = '';
+                feedback.textContent = `You rescued the princess! Final Score: ${score}`;
+                feedback.style.color = "#00ffff";
+                nextButton.textContent = "Play Again";
+                nextButton.onclick = () => initGame();
+                
+                // Show celebration
+                celebration.style.display = 'block';
+            }
+        }
+
+        // Restart from level 1
+        function restartGame() {
+            currentLevel = 0;
+            loadLevel(currentLevel);
+            updateProgressBar();
+        }
+
+        // Power-up functions
+        hintPowerUp.addEventListener('click', function() {
+            if (powerUps.hint > 0 && !selectedAnswer) {
+                powerUps.hint--;
+                const correctAnswer = gameData[currentLevel].answer;
+                feedback.innerHTML = `💡 Hint: The answer is ${correctAnswer}`;
+                updateStats();
+            }
+        });
+
+        skipPowerUp.addEventListener('click', function() {
+            if (powerUps.skip > 0 && !selectedAnswer) {
+                powerUps.skip--;
+                nextLevel();
+                updateStats();
+            }
+        });
+
+        lifePowerUp.addEventListener('click', function() {
+            if (powerUps.life > 0) {
+                powerUps.life--;
+                lives++;
+                createFloatingNumber('+1 LIFE', true);
+                updateStats();
+            }
+        });
+
+        // Back button functionality
+        backButton.addEventListener('click', function() {
+            window.location.href = 'content.html';
+        });
+
+        // Event listeners
+        nextButton.addEventListener('click', nextLevel);
+        restartButton.addEventListener('click', restartGame);
+        gameOverRestart.addEventListener('click', initGame);
+
+        // Initialize the game
+        initGame();
+    </script>
+</body>
+</html>

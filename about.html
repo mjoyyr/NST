@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Number System Tower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #008080, #005a5a, #003d3d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            height: 700px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+        
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .title {
+            font-size: 22px;
+            font-weight: 900;
+            color: white;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+            padding-right: 8px;
+            flex: 1;
+        }
+        
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00ffff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-icon {
+            font-size: 20px;
+        }
+        
+        .section-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .step-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 12px;
+        }
+        
+        .step-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 13px;
+        }
+        
+        .step-list li:before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .step-list {
+            counter-reset: step;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #00ffff;
+        }
+        
+        .feature-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .feature-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #00ffff;
+            margin-top: 5px;
+        }
+        
+        .difficulty-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .difficulty-level {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .easy {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid rgba(0, 255, 0, 0.4);
+            color: #00ff00;
+        }
+        
+        .medium {
+            background: rgba(255, 255, 0, 0.2);
+            border: 1px solid rgba(255, 255, 0, 0.4);
+            color: #ffff00;
+        }
+        
+        .hard {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            color: #ff6b6b;
+        }
+        
+        .tip-box {
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #00ffff;
+        }
+        
+        .tip-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00ffff;
+            margin-bottom: 8px;
+        }
+        
+        .tip-content {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .visual-guide {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .tower-visual {
+            text-align: center;
+        }
+        
+        .tower-level {
+            width: 70px;
+            height: 22px;
+            background: linear-gradient(to bottom, #DEB887, #CD853F);
+            margin: 3px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #333;
+            font-weight: bold;
+            border: 1px solid #8B4513;
+        }
+        
+        .character-visual {
+            font-size: 28px;
+            margin: 8px 0;
+        }
+        
+        .footer {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Background elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .bg-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+        
+        .bg-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            right: 10%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(30px, 20px) rotate(360deg);
+            }
+        }
+        
+        /* Digital lines effect */
+        .digital-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: 
+                linear-gradient(90deg, transparent 49%, #00ffff 50%, transparent 51%),
+                linear-gradient(transparent 49%, #00ffff 50%, transparent 51%);
+            background-size: 50px 50px;
+            animation: lines-move 30s infinite linear;
+        }
+        
+        @keyframes lines-move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 100px 100px;
+            }
+        }
+        
+        .highlight {
+            color: #00ffff;
+            font-weight: 600;
+        }
+        
+        .story-character {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 12px 0;
+        }
+        
+        .character {
+            font-size: 35px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+            animation: float-character 3s ease-in-out infinite;
+        }
+        
+        .princess {
+            animation-delay: 0.5s;
+        }
+        
+        .prince {
+            animation-delay: 0s;
+        }
+        
+        .arrow {
+            font-size: 20px;
+            color: #00ffff;
+        }
+        
+        @keyframes float-character {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="digital-lines"></div>
+        <div class="bg-elements">
+            <div class="bg-element bg-1"></div>
+            <div class="bg-element bg-2"></div>
+        </div>
+        
+        <div class="header">
+            <div class="back-button" id="backButton">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1 class="title">ABOUT THE GAME</h1>
+            <div style="width: 40px;"></div> <!-- Spacer for balance -->
+        </div>
+        
+        <div class="content">
+            <!-- Game Overview Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🎮</span>
+                    Game Overview
+                </h2>
+                <div class="section-content">
+                    <p><span class="highlight">NUMBER SYSTEM TOWER</span> is an engaging mobile puzzle game that combines mathematics with adventure. Players climb a virtual tower by solving number system conversion challenges from Discrete Mathematics.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">🔢</div>
+                            <div class="feature-label">NUMBER SYSTEMS</div>
+                            <div class="feature-value">Binary, Decimal, Hex</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏰</div>
+                            <div class="feature-label">TOWER FLOORS</div>
+                            <div class="feature-value">10 Levels</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-label">POWER-UPS</div>
+                            <div class="feature-value">3 Types</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-label">DIFFICULTY</div>
+                            <div class="feature-value">Progressive</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">🎓 Educational Value</div>
+                        <div class="tip-content">The game helps students practice and understand different number systems used in computing through interactive and engaging puzzles.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Game Story Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📖</span>
+                    Game Story
+                </h2>
+                <div class="section-content">
+                    <p>You are Prince 🤴🏻, a brave adventurer entering the mysterious <span class="highlight">Number System Tower</span>, an ancient structure powered by mathematical magic.</p>
+                    
+                    <div class="story-character">
+                        <div class="character prince">🤴🏻</div>
+                        <div class="arrow">➡️</div>
+                        <div class="character princess">👸🏻</div>
+                    </div>
+                    
+                    <p>Every floor is locked by a numerical puzzle that only those with sharp mathematical skills can solve. The princess 👸🏻 awaits rescue at the very top of the tower!</p>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">🎯 Your Mission</div>
+                        <div class="tip-content">Solve all ten floors of mathematical challenges and reach the summit to rescue the princess and become the Number System Master!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Learning Objectives Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🎯</span>
+                    Learning Objectives
+                </h2>
+                <div class="section-content">
+                    <p>While having fun playing the game, you'll master essential computer science concepts:</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">💻</div>
+                            <div class="feature-label">BINARY SYSTEM</div>
+                            <div class="feature-value">Mastery</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎨</div>
+                            <div class="feature-label">HEXADECIMAL</div>
+                            <div class="feature-value">Conversions</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔀</div>
+                            <div class="feature-label">BASE CONVERSIONS</div>
+                            <div class="feature-value">Skills</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-label">MENTAL MATH</div>
+                            <div class="feature-value">Speed</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">👨‍🎓 Perfect For</div>
+                        <div class="tip-content">Students learning computer science, mathematics, or anyone who wants to improve their number conversion skills in a fun and interactive way.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🌟</span>
+                    Key Features
+                </h2>
+                <div class="section-content">
+                    <ol class="step-list">
+                        <li><strong>Educational Gameplay:</strong> Learn while having fun with interactive math challenges</li>
+                        <li><strong>Progressive Learning:</strong> Start with easy conversions and advance to complex problems</li>
+                        <li><strong>Engaging Story:</strong> Rescue the princess while climbing the mathematical tower</li>
+                        <li><strong>Mobile Optimized:</strong> Perfectly designed for phone screens and touch interactions</li>
+                        <li><strong>Power-up System:</strong> Use hints, skips, and extra lives strategically</li>
+                    </ol>
+                    
+                    <div class="visual-guide">
+                        <div class="tower-visual">
+                            <div class="character-visual">👸🏻</div>
+                            <div class="tower-level">Floor 10</div>
+                            <div class="tower-level">Floor 9</div>
+                            <div class="tower-level">Floor 8</div>
+                            <div class="character-visual">🤴🏻</div>
+                            <div class="tower-level">Floor 1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Number System Tower &copy; 2025 | Educational Game
+        </div>
+    </div>
+
+    <script>
+        // Back button functionality
+        document.getElementById('backButton').addEventListener('click', function() {
+            window.location.href = 'content.html';
+        });
+
+        // Add smooth scrolling to content
+        const content = document.querySelector('.content');
+        content.addEventListener('touchstart', function() {
+            this.style.scrollBehavior = 'smooth';
+        });
+    </script>
+</body>
+</html>
